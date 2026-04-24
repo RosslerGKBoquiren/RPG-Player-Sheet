@@ -1,0 +1,139 @@
+/* ================================================================
+   MONSTER HUNTER CLASSIC THEME (Responsive)
+   ================================================================
+*/
+
+/* Importing fonts for that rugged, quest-board feel */
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,600;1,400&family=Metamorphous&display=swap');
+
+/* Basic Page Setup */
+body {
+    background-color: #1a1612; 
+    background-image: url('https://www.transparenttextures.com/patterns/dark-matter.png');
+    color: #3d2b1f;
+    font-family: 'Crimson Text', serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 10px;
+    margin: 0;
+}
+
+/* The Main Container (Parchment Paper) */
+body > div {
+    background: #d9c5a3; 
+    background-image: url('https://www.transparenttextures.com/patterns/parchment.png');
+    border: 6px solid #5d4a37;
+    border-image: ridge;
+    box-shadow: 0 0 25px rgba(0,0,0,0.7), inset 0 0 50px rgba(0,0,0,0.2);
+    padding: 25px;
+    max-width: 800px;
+    width: 95%; /* Responsive width */
+    margin-bottom: 25px;
+    box-sizing: border-box;
+    border-radius: 2px;
+}
+
+/* Headers - Using the "Metamorphous" RPG font */
+h1, h2, h3 {
+    font-family: 'Metamorphous', serif;
+    text-transform: uppercase;
+    color: #4a3424;
+    border-bottom: 2px solid #8b7355;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 0px rgba(255,255,255,0.3);
+}
+
+h1 { font-size: 1.3rem; }
+h2 { font-size: 1.2rem; color: #5e2f11; grid-column: span 2; }
+h3 { font-size: 1.1rem; border-bottom-style: dashed; }
+
+/* Grid layout for the Material List and Player Info */
+div {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Desktop: Two columns */
+    align-items: center;
+    gap: 8px 15px;
+}
+
+/* Full width for sections with single text inputs (Inventory, Monster Parts) */
+div:has(h3) {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+/* Input Fields Styling */
+input[type="text"], 
+input[type="number"] {
+    background: rgba(255, 255, 255, 0.3);
+    border: 2px solid #8b7355;
+    padding: 10px;
+    font-family: 'Crimson Text', serif;
+    font-size: 1.1rem;
+    color: #2a1b0e;
+    border-radius: 0;
+    transition: background 0.3s ease;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+input:focus {
+    background: rgba(255, 255, 255, 0.7);
+    outline: none;
+    border-color: #4a3424;
+    box-shadow: 0 0 8px rgba(74, 52, 36, 0.4);
+}
+
+/* Label styling */
+p {
+    margin: 0;
+    font-weight: bold;
+    font-size: 1.05rem;
+    color: #4a3c31;
+}
+
+/* --- RESPONSIVE ADJUSTMENTS --- */
+
+/* For Mobile Devices (Screens smaller than 650px) */
+@media (max-width: 650px) {
+    body {
+        padding: 10px 5px;
+    }
+
+    body > div {
+        grid-template-columns: 1fr; /* Stack everything in one column */
+        padding: 15px;
+        border-width: 4px;
+    }
+
+    /* Make headers span only one column when stacked */
+    h2 {
+        grid-column: span 1;
+    }
+
+    /* Add a little breathing room between stacked items */
+    p {
+        margin-top: 10px;
+    }
+
+    input[type="text"], 
+    input[type="number"] {
+        font-size: 1rem;
+        padding: 8px;
+    }
+}
+
+/* Custom Scrollbar for a "stony" feel */
+::-webkit-scrollbar {
+    width: 10px;
+}
+::-webkit-scrollbar-track {
+    background: #1a1612;
+}
+::-webkit-scrollbar-thumb {
+    background: #5d4a37;
+    border: 2px solid #1a1612;
+}
